@@ -100,6 +100,7 @@ jobs:
           echo "Using editor: $PWD/$BIN"
 
       - name: Run C++ doctests
+        working-directory: blazium
         run: |
           "$BLAZIUM_BIN" --headless --test --test-case="*OpenSSL*"
       - name: Run OpenSSL TLS Autowork suites

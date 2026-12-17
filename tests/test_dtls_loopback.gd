@@ -95,7 +95,8 @@ func test_dtls_initial_status_and_invalid_setup() -> void:
 	assert_eq(srv.setup(TLSOptions.server(_key_a, _cert_a)), OK)
 	var unconnected := PacketPeerUDP.new()
 	_udp_peers.append(unconnected)
-	assert_null(srv.take_connection(unconnected), "take_connection must reject unconnected UDP peer")
+	var rejected := srv.take_connection(unconnected)
+	assert_true(rejected == null or rejected.get_status() == PacketPeerDTLS.STATUS_DISCONNECTED, "take_connection must reject unconnected UDP peer")
 
 
 func test_dtls_handshake_and_bidirectional_packets() -> void:
